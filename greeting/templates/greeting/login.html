@@ -1,0 +1,11 @@
+{% extends 'tracking/base.html' %}
+{% block content %}
+<h2>HEALTH APP</h2>
+<p>"Your Journey. Your Progress. Your Victory."</p><br>
+<h3>Login</h3>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Login</button>
+</form>
+{% endblock %}

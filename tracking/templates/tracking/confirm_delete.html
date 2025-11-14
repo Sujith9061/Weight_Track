@@ -1,0 +1,16 @@
+{% extends 'tracking/base.html' %}
+
+{% block content %}
+  <h2>Confirm Deletion</h2>
+  <p>Are you sure you want to delete this weight entry?</p>
+  <ul>
+    <li><strong>Weight:</strong> {{ entry.weight }} kg</li>
+    <li><strong>Date:</strong> {{ entry.date|date:"Y-m-d H:i" }}</li>
+  </ul>
+
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, Delete</button>
+    <a href="{% url 'list_weights' %}">Cancel</a>
+  </form>
+{% endblock %}

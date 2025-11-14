@@ -1,0 +1,27 @@
+{% extends 'tracking/base.html' %}
+{% block content %}
+<h2>Your Weight Entries</h2>
+<table border="1" cellpadding="5">
+    <tr><th>Date</th><th>Weight</th><th>Actions</th></tr>
+    {% for entry in entries %}
+        <tr>
+            <td>{{ entry.date }}</td>
+            <td>{{ entry.weight }} kg</td>
+            <td>
+                <a href="{% url 'edit_weight' entry.id %}">Edit</a> |
+                <a href="{% url 'delete_weight' entry.pk %}">Delete</a>
+            </td>
+        </tr>
+    {% endfor %}
+</table>
+
+<div>
+    {% if entries.has_previous %}
+        <a href="?page={{ entries.previous_page_number }}">Previous</a>
+    {% endif %}
+    Page {{ entries.number }} of {{ entries.paginator.num_pages }}
+    {% if entries.has_next %}
+        <a href="?page={{ entries.next_page_number }}">Next</a>
+    {% endif %}
+</div>
+{% endblock %}

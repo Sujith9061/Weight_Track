@@ -1,0 +1,6 @@
+{% extends 'tracking/base.html' %}
+{% block content %}
+<h2>Error</h2>
+<p style="color:red;">{{ message }}</p>
+<a href="{% url 'list_weights' %}">Back to Home</a>
+{% endblock %}
